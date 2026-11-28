@@ -6,10 +6,11 @@
   "homepage": "https://Misians.github.io/Gamificar-Para-Incluir",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node -e \"const fs=require('fs');fs.copyFileSync('dist/index.html','dist/404.html');fs.writeFileSync('dist/.nojekyll','');\"",
     "build:firebase": "cross-env DEPLOY_TARGET=firebase vite build",
-    "deploy": "npm run build && gh-pages -d dist",
+    "deploy": "npm run build && gh-pages -d dist --dotfiles",
     "deploy:firebase": "npm run build:firebase && firebase deploy --only hosting",
+    "deploy:all": "npm run deploy && npm run deploy:firebase",
     "deploy:functions": "cd functions && npm install && firebase deploy --only functions"
   },
   "dependencies": {

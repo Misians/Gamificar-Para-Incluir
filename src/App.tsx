@@ -178,9 +178,10 @@ function AppContent() {
 
 // O App principal apenas empacota os Provedores (Contexto e Rotas)
 export default function App() {
+  const routerBase = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBase}>
         <AppContent />
       </BrowserRouter>
     </AuthProvider>

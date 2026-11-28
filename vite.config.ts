@@ -6,8 +6,9 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
-    // MUDE AQUI PARA O NOME EXATO DO REPOSITÓRIO:
-      base: process.env.DEPLOY_TARGET === 'firebase' ? '/' : '/Gamificar-Para-Incluir/',    resolve: {
+    // Firebase Hosting usa '/' e GitHub Pages usa '/Gamificar-Para-Incluir/'
+    base: process.env.DEPLOY_TARGET === 'firebase' ? '/' : '/Gamificar-Para-Incluir/',
+    resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
