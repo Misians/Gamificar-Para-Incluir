@@ -19,6 +19,95 @@
   --color-brand-outline-variant: #ddc1ae;
 }
 
+html.dark {
+  color-scheme: dark;
+  --color-brand-primary: #ff9f33;
+  --color-brand-primary-container: #ff8c00;
+  --color-brand-primary-fixed: #3d2208;
+  --color-brand-on-primary-fixed: #ffdcc3;
+  --color-brand-secondary: #c4c2bf;
+  --color-brand-background: #121214;
+  --color-brand-surface: #18181c;
+  --color-brand-surface-container: #1c1c21;
+  --color-brand-surface-container-low: #25252c;
+  --color-brand-border: #32323a;
+  --color-brand-outline-variant: #5c3a1e;
+}
+
+html.dark body {
+  color: #f3f2f0;
+  background-color: #121214;
+}
+
+html.dark .bg-white { background-color: #1a1a1f !important; }
+html.dark .bg-white\/95 { background-color: #1a1a1ff2 !important; }
+html.dark .bg-white\/75 { background-color: #121214d1 !important; }
+html.dark .bg-white\/40 { background-color: #1a1a1fa6 !important; }
+html.dark .bg-\[\#fbf9f8\] { background-color: #121214 !important; }
+html.dark .bg-\[\#f5f3f3\], html.dark .bg-gray-50 { background-color: #1e1e24 !important; }
+html.dark .bg-gray-100 { background-color: #26262e !important; }
+html.dark .bg-\[\#ffdcc3\], html.dark .bg-\[\#FFE5D4\], html.dark .bg-\[\#fff2e6\], html.dark .bg-orange-50, html.dark .bg-orange-100 { background-color: #2e1b0a !important; }
+html.dark .bg-\[\#ffdcc3\]\/30, html.dark .bg-\[\#ffdcc3\]\/40, html.dark .bg-orange-50\/30 { background-color: #ff8c0024 !important; }
+html.dark .bg-\[\#fffcb3\] { background-color: #ff8c004d !important; }
+html.dark .bg-\[\#E3F2FD\], html.dark .bg-blue-100 { background-color: #3b82f62e !important; }
+html.dark .bg-\[\#E8F5E9\], html.dark .bg-emerald-50, html.dark .bg-emerald-100, html.dark .bg-green-50 { background-color: #10b98129 !important; }
+html.dark .bg-red-50, html.dark .bg-red-100 { background-color: #ef444429 !important; }
+html.dark .bg-yellow-50 { background-color: #eab30829 !important; }
+html.dark .bg-pink-100 { background-color: #ec48992e !important; }
+html.dark .bg-purple-100 { background-color: #a855f72e !important; }
+
+html.dark .text-\[\#1b1c1c\], html.dark .text-gray-900, html.dark .text-gray-800, html.dark .text-slate-800, html.dark .text-slate-700 { color: #f3f2f0 !important; }
+html.dark .text-\[\#2f1500\] { color: #ffdcc3 !important; }
+html.dark .text-\[\#5f5e5e\], html.dark .text-gray-700, html.dark .text-gray-600 { color: #c4c2bf !important; }
+html.dark .text-gray-500, html.dark .text-gray-400 { color: #9e9c99 !important; }
+html.dark .text-\[\#904d00\], html.dark .text-\[\#e06f00\] { color: #ff9f33 !important; }
+html.dark .text-orange-700, html.dark .text-orange-600 { color: #fdba74 !important; }
+html.dark .text-blue-700, html.dark .text-blue-600 { color: #93c5fd !important; }
+html.dark .text-emerald-800, html.dark .text-emerald-700, html.dark .text-green-600 { color: #6ee7b7 !important; }
+html.dark .text-red-800, html.dark .text-red-600 { color: #fca5a5 !important; }
+html.dark .text-yellow-700 { color: #fde047 !important; }
+html.dark .text-pink-700 { color: #f9a8d4 !important; }
+html.dark .text-purple-700 { color: #d8b4fe !important; }
+
+html.dark .border-gray-50, html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-gray-300, html.dark .border-orange-100, html.dark .border-\[\#ddc1ae\]\/30, html.dark .border-\[\#ddc1ae\]\/40 { border-color: #2f2f37 !important; }
+html.dark .border-emerald-200 { border-color: #10b98159 !important; }
+html.dark .border-red-100, html.dark .border-red-200 { border-color: #ef444459 !important; }
+
+html.dark .hover\:bg-gray-50:hover, html.dark .hover\:bg-gray-100:hover, html.dark .hover\:bg-orange-50\/30:hover { background-color: #282830 !important; }
+html.dark .hover\:text-\[\#904d00\]:hover { color: #ff9f33 !important; }
+html.dark input, html.dark textarea, html.dark select { color: #f3f2f0 !important; background-color: #222228 !important; border-color: #3a3a44 !important; }
+html.dark input::placeholder, html.dark textarea::placeholder { color: #8e8c89 !important; }
+html.dark .bg-pattern-dots { background-image: radial-gradient(circle, #2a2a32 1.5px, transparent 1.5px); }
+html.dark .marquee-track > div { background-color: #f8f7f5 !important; }
+
+html.high-contrast:not(.dark) {
+  color-scheme: light;
+  --color-brand-primary: #000000;
+  --color-brand-secondary: #000000;
+  --color-brand-background: #ffffff;
+  --color-brand-surface: #ffffff;
+  --color-brand-surface-container: #ffffff;
+  --color-brand-surface-container-low: #f5f5f5;
+  --color-brand-border: #000000;
+}
+html.high-contrast:not(.dark) body, html.high-contrast:not(.dark) .bg-white, html.high-contrast:not(.dark) .bg-\[\#fbf9f8\], html.high-contrast:not(.dark) .bg-\[\#f5f3f3\], html.high-contrast:not(.dark) .bg-gray-50, html.high-contrast:not(.dark) .bg-gray-100 { color: #000000 !important; background-color: #ffffff !important; }
+html.high-contrast:not(.dark) .text-\[\#1b1c1c\], html.high-contrast:not(.dark) .text-\[\#2f1500\], html.high-contrast:not(.dark) .text-\[\#5f5e5e\], html.high-contrast:not(.dark) .text-gray-400, html.high-contrast:not(.dark) .text-gray-500, html.high-contrast:not(.dark) .text-gray-600, html.high-contrast:not(.dark) .text-gray-700, html.high-contrast:not(.dark) .text-gray-800, html.high-contrast:not(.dark) .text-slate-700, html.high-contrast:not(.dark) .text-slate-800 { color: #000000 !important; }
+html.high-contrast:not(.dark) .border-brand-border, html.high-contrast:not(.dark) .border-gray-50, html.high-contrast:not(.dark) .border-gray-100, html.high-contrast:not(.dark) .border-gray-200, html.high-contrast:not(.dark) .border-gray-300 { border-color: #000000 !important; }
+
+html.high-contrast.dark {
+  color-scheme: dark;
+  --color-brand-primary: #ffb703;
+  --color-brand-secondary: #ffffff;
+  --color-brand-background: #000000;
+  --color-brand-surface: #000000;
+  --color-brand-surface-container: #000000;
+  --color-brand-surface-container-low: #0a0a0a;
+  --color-brand-border: #ff8c00;
+}
+html.high-contrast.dark body, html.high-contrast.dark .bg-white, html.high-contrast.dark .bg-white\/95, html.high-contrast.dark .bg-white\/75, html.high-contrast.dark .bg-white\/40, html.high-contrast.dark .bg-\[\#fbf9f8\], html.high-contrast.dark .bg-\[\#f5f3f3\], html.high-contrast.dark .bg-gray-50, html.high-contrast.dark .bg-gray-100, html.high-contrast.dark .bg-\[\#ffdcc3\], html.high-contrast.dark .bg-\[\#fff2e6\], html.high-contrast.dark .bg-orange-50, html.high-contrast.dark .bg-orange-100 { background-color: #000000 !important; }
+html.high-contrast.dark .text-\[\#1b1c1c\], html.high-contrast.dark .text-\[\#2f1500\], html.high-contrast.dark .text-\[\#5f5e5e\], html.high-contrast.dark .text-gray-400, html.high-contrast.dark .text-gray-500, html.high-contrast.dark .text-gray-600, html.high-contrast.dark .text-gray-700, html.high-contrast.dark .text-gray-800, html.high-contrast.dark .text-slate-700, html.high-contrast.dark .text-slate-800 { color: #ffffff !important; }
+html.high-contrast.dark .border-brand-border, html.high-contrast.dark .border-gray-50, html.high-contrast.dark .border-gray-100, html.high-contrast.dark .border-gray-200, html.high-contrast.dark .border-gray-300 { border-color: #ff8c00 !important; }
+
 /* Base custom styles to simulate Dot patterns & high fidelity aesthetics */
 .bg-pattern-dots {
   background-image: radial-gradient(circle, #e2dfde 1.5px, transparent 1.5px);

@@ -3,8 +3,9 @@ import { Sparkles, Lightbulb, Gamepad2, BarChart3, Eye, ArrowRight, UserCheck, Q
 import { REVIEWS_DATA, FOUNDERS_DATA } from '../data'; // GAMES_DATA removido daqui
 import { Game, PageType } from '../types';
 import { motion } from 'motion/react';
-import Missions from '../components/Missions.tsx'
+import Missions from '../components/Missions.tsx';
 import JogosEPlat from './JogosEPlat.tsx';
+import { useMaterials } from '../hooks/useMaterials';
 
 interface CourseCatalogProps {
   onSelectGame: (gameId: string) => void;
@@ -38,17 +39,7 @@ export default function CourseCatalog({
     el?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Carrega todos os PDFs da pasta assets/documentos/pdf para exibir como links de download
-  const pdfModules = import.meta.glob('../assets/documentos/pdf/*.pdf', { as: 'url', eager: true }) as Record<string, string>;
-  const pdfList = Object.entries(pdfModules).map(([path, url]) => ({
-    name: path.split('/').pop()?.replace('.pdf', '') || path,
-    url,
-  }));
-
-  const formatFileName = (raw: string) =>
-    raw
-      .replace(/[-_]+/g, ' ')
-      .replace(/\b\w/g, (c) => c.toUpperCase());
+  const { materials } = useMaterials();
 
   return (
     <div className="animate-fade-in" id="course-catalog-page">
@@ -389,8 +380,8 @@ export default function CourseCatalog({
 
             <div className="mt-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {pdfList.map((p) => (
-                  <div key={p.url} className="flex items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
+                {materials.map((p) => (
+                  <div key={p.id} className="flex items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
                     <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#fff2e6] text-[#ff8c00] flex-shrink-0">
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden>
                         <path d="M6 2h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM13 3v5h5" />
@@ -399,7 +390,7 @@ export default function CourseCatalog({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-sm text-[#1b1c1c] leading-tight truncate">{formatFileName(p.name)}</div>
+                      <div className="font-semibold text-sm text-[#1b1c1c] leading-tight truncate">{p.title}</div>
                       <div className="text-xs text-gray-500 mt-1">PDF • Guia</div>
                     </div>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { School, Search, Bell, Accessibility, User, CheckCircle, Flame } from 'lucide-react';
+import { School } from 'lucide-react';
 import { PageType } from '../types';
 
 interface HeaderProps {
@@ -13,12 +13,11 @@ interface HeaderProps {
 export default function Header({
   currentPage,
   setCurrentPage,
-  searchQuery,
-  setSearchQuery,
-  onSetGameId,
 }: HeaderProps) {
-  const [showNotifications, setShowNotifications] = useState(false);
-  const [showProfile, setShowProfile] = useState(false);
+  const [showNotifications] = useState(false);
+  const [showProfile] = useState(false);
+  void showNotifications;
+  void showProfile;
 
   return (
     <header className="sticky top-0 left-0 right-0 z-40 bg-white border-b border-brand-border" id="app-header">
@@ -26,7 +25,10 @@ export default function Header({
         
         {/* Brand Logo - Inclusive Learning */}
         <div 
-          onClick={() => setCurrentPage('catalog')}
+          onClick={() => {
+            setCurrentPage('catalog');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           className="flex items-center gap-3 cursor-pointer group"
           id="header-logo-container"
         >
@@ -41,20 +43,45 @@ export default function Header({
         {/* Desktop Nav Links */}
         <nav className="hidden md:flex items-center gap-8 text-[#5f5e5e]" id="desktop-navigation">
           <button
-            onClick={() => setCurrentPage('catalog')}
+            onClick={() => {
+              setCurrentPage('catalog');
+              setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }, 50);
+            }}
             className={`font-semibold text-sm pb-1 border-b-2 transition-all ${
-              currentPage === 'catalog' || currentPage === 'game-details'
+              currentPage === 'catalog'
                 ? 'text-[#904d00] border-[#904d00]'
-                : 'border-transparent hover:text-[#904d00]'
+                : 'border-transparent hover:text-[#904d00] hover:border-[#904d00]'
+            }`}
+            id="nav-link-home"
+          >
+            Início
+          </button>
+
+          <button
+            onClick={() => {
+              setCurrentPage('catalog');
+              setTimeout(() => {
+                const catalogSection = document.getElementById('catalogo-jogos');
+                if (catalogSection) {
+                  catalogSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }, 100);
+            }}
+            className={`font-semibold text-sm pb-1 border-b-2 transition-all ${
+              currentPage === 'game-details'
+                ? 'text-[#904d00] border-[#904d00]'
+                : 'border-transparent hover:text-[#904d00] hover:border-[#904d00]'
             }`}
             id="nav-link-catalog"
           >
             Catálogo
           </button>
+
           <button
             onClick={() => {
               setCurrentPage('catalog');
-              // Scroll to the guide anchor
               setTimeout(() => {
                 const stepSection = document.getElementById('com-usar-guia');
                 if (stepSection) {
@@ -83,6 +110,7 @@ export default function Header({
           >
             Idealizadores
           </button>
+
           <button
             onClick={() => {
               setCurrentPage('contact');
@@ -101,10 +129,4 @@ export default function Header({
       </div>
     </header>
   );
-
-  function unredStateAvatar() {
-    return (
-      <span className="text-xs font-bold">P</span>
-    );
-  }
 }
